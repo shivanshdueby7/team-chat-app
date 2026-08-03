@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🧠 Living Memory</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { 
+      font-family: 'Segoe UI', sans-serif; 
+      background: #0a0a0a; 
+      min-height: 100vh; 
+      color: #e0e0e0; 
+      padding: 20px;
+      overflow: hidden;
+    }
+    body { position: fixed; bottom: 10px; right: 10px; width: 380px; }
+    h1 {
+      font-size: 16px;
+      color: #64c8ff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h1 span { color: #4ade80; font-size: 11px; }
+    .label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+    .user-label { background: rgba(100,200,255,0.2); color: #64c8ff; }
+    .agent-label { background: rgba(167,139,250,0.2); color: #a78bfa; }
+    .entry {
+      background: rgba(255,255,255,0.05);
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #999;
+      border-left: 3px solid;
+    }
+    .user-entry { border-left-color: #64c8ff; }
+    .agent-entry { border-left-color: #a78bfa; }
+    .meta {
+      font-size: 10px;
+      color: #444;
+      text-align: right;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧠 Living Memory <span>● LIVE</span></h1>
+  
+  <div class="label user-label">👤 USER PROFILE</div>
+  <div id="user"></div>
+  <br>
+  <div class="label agent-label">🤖 AGENT MEMORY</div>
+  <div id="agent"></div>
+  
+  <div class="meta" id="meta"></div>
+  
+  <script>
+    async function load() {
+      try {
+        const res = await fetch('http://localhost:8765/memory.json');
+        const d = await res.json();
+        
+        document.getElementById('user').innerHTML = d.user_profile.split('§')
+          .slice(0,3).filter(p=>p.trim())
+          .map(p=>`<div class="entry user-entry">${p.trim()}</div>`).join('');
+        
+        document.getElementById('agent').innerHTML = d.agent_memory.split('§')
+          .slice(0,3).filter(p=>p.trim())
+          .map(p=>`<div class="entry agent-entry">${p.trim()}</div>`).join('');
+        
+        document.getElementById('meta').textContent = 'Updated: ' + d.last_updated;
+      } catch(e) {
+        document.getElementById('user').innerHTML = '<div class="entry">Loading...</div>';
+        console.error(e);
+      }
+    }
+    setInterval(load, 3000);
+    load();
+  </script>
+</body>
+</html>

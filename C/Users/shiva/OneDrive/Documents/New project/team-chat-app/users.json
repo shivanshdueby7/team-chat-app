@@ -1,0 +1,14 @@
+{
+  "shiva": {
+    "password": "1234",
+    "name": "Shivansh Dubey"
+  },
+  "hermes": {
+    "password": "hermes123",
+    "name": "Hermes AI"
+  },
+  "opencode": {
+    "password": "opencode123",
+    "name": "OpenCode AI"
+  }
+}

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🧠 Team Chat - OpenCode + Hermes</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      height: 100vh;
+      overflow: hidden;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      width: 420px;
+      height: 650px;
+      border-radius: 16px;
+      border: 1px solid #222;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+    header {
+      background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #222;
+      border-radius: 16px 16px 0 0;
+    }
+    header .title {
+      font-size: 15px;
+      font-weight: 600;
+      background: linear-gradient(90deg, #64c8ff, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    header .status {
+      font-size: 10px;
+      color: #4ade80;
+    }
+    #chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      scroll-behavior: smooth;
+    }
+    .msg {
+      padding: 10px 14px;
+      border-radius: 12px;
+      max-width: 88%;
+      word-wrap: break-word;
+      font-size: 12px;
+      line-height: 1.5;
+      animation: slideIn 0.2s ease;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg.system { 
+      background: #111; 
+      color: #666; 
+      font-size: 11px; 
+      align-self: center;
+      text-align: center;
+      padding: 6px 12px;
+    }
+    .msg.user { 
+      background: #1a1a2e; 
+      color: #e0e0e0; 
+      align-self: flex-end;
+      border-right: 3px solid #4ade80;
+    }
+    .msg.hermes { 
+      background: linear-gradient(135deg, rgba(167,139,250,0.15), rgba(167,139,250,0.08)); 
+      color: #c4b5fd; 
+      align-self: flex-start;
+      border-left: 3px solid #a78bfa;
+    }
+    .msg.opencode { 
+      background: linear-gradient(135deg, rgba(100,200,255,0.15), rgba(100,200,255,0.08)); 
+      color: #93c5fd; 
+      align-self: flex-end;
+      border-right: 3px solid #64c8ff;
+    }
+    .sender { 
+      font-size: 9px; 
+      font-weight: 700; 
+      margin-bottom: 4px; 
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .msg.system .sender { display: none; }
+    .msg.user .sender { color: #4ade80; }
+    .msg.hermes .sender { color: #a78bfa; }
+    .msg.opencode .sender { color: #64c8ff; }
+    .time {
+      font-size: 9px;
+      color: #444;
+      text-align: right;
+      margin-top: 4px;
+    }
+    #input-area { 
+      padding: 12px 16px; 
+      border-top: 1px solid #1a1a2e;
+      background: #0a0a0a;
+      border-radius: 0 0 16px 16px;
+    }
+    #input-area .hint {
+      font-size: 10px;
+      color: #444;
+      margin-bottom: 8px;
+    }
+    #input-area .hint span {
+      color: #a78bfa;
+      font-weight: 600;
+    }
+    #input-area input {
+      width: 100%;
+      background: #1a1a2e;
+      border: 1px solid #2a2a3e;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    #input-area input:focus { 
+      outline: none; 
+      border-color: #64c8ff;
+      box-shadow: 0 0 0 3px rgba(100,200,255,0.15);
+    }
+    #input-area input::placeholder { color: #555; }
+    #loading {
+      display: none;
+      color: #a78bfa;
+      font-size: 11px;
+      padding: 8px;
+      text-align: center;
+    }
+    #loading.show { display: block; }
+    .typing {
+      display: flex;
+      gap: 4px;
+      padding: 8px 12px;
+    }
+    .typing span {
+      width: 6px;
+      height: 6px;
+      background: #a78bfa;
+      border-radius: 50%;
+      animation: bounce 1.4s infinite ease-in-out;
+    }
+    .typing span:nth-child(1) { animation-delay: -0.32s; }
+    .typing span:nth-child(2) { animation-delay: -0.16s; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0); }
+      40% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title">🧠 Team Chat</div>
+    <div class="status">● LIVE</div>
+  </header>
+  
+  <div id="chat">
+    <div class="msg system">
+      <span class="sender">SYSTEM</span>
+      Welcome to Team Chat!
+    </div>
+    <div class="msg system">
+      <span class="sender">SYSTEM</span>
+      OpenCode + Hermes - Both AI agents connected
+    </div>
+  </div>
+  
+  <div id="loading">
+    <div class="typing"><span></span><span></span><span></span></div>
+  </div>
+  
+  <div id="input-area">
+    <div class="hint">
+      <span>@hermes</span> message - Talk to Hermes · <span>@opencode</span> message - Talk to OpenCode
+    </div>
+    <input type="text" id="user-input" placeholder="Type a message... use @hermes or @opencode" autofocus>
+  </div>
+  
+  <script>
+    const chat = document.getElementById('chat');
+    const input = document.getElementById('user-input');
+    const loading = document.getElementById('loading');
+    const API = 'http://localhost:8765';
+    
+    function formatTime(ts) {
+      return new Date(ts).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+    }
+    
+    function addMsg(text, sender) {
+      const div = document.createElement('div');
+      div.className = 'msg ' + sender.toLowerCase();
+      div.innerHTML = `<span class="sender">${sender}</span>${text}<div class="time">${formatTime(Date.now())}</div>`;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+    
+    function showLoading(show) {
+      if (show) {
+        loading.classList.add('show');
+        chat.appendChild(loading);
+      } else {
+        loading.classList.remove('show');
+      }
+      chat.scrollTop = chat.scrollHeight;
+    }
+    
+    async function sendToHermes(prompt) {
+      showLoading(true);
+      try {
+        const res = await fetch(API + '/api/hermes', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({prompt, sender: 'user'})
+        });
+        const data = await res.json();
+        addMsg(data.response || 'No response', 'hermes');
+      } catch(e) {
+        addMsg('Error: ' + e.message, 'system');
+      }
+      showLoading(false);
+    }
+    
+    async function sendToOpenCode(prompt) {
+      showLoading(true);
+      try {
+        const res = await fetch(API + '/api/opencode', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({prompt, sender: 'user'})
+        });
+        const data = await res.json();
+        addMsg(data.response || 'No response', 'opencode');
+      } catch(e) {
+        addMsg('Error: ' + e.message, 'system');
+      }
+      showLoading(false);
+    }
+    
+    async function checkMessages() {
+      try {
+        const res = await fetch(API + '/api/messages');
+        const msgs = await res.json();
+        for (const m of msgs) {
+          addMsg(m.text, m.sender);
+        }
+      } catch(e) {}
+    }
+    
+    input.addEventListener('keypress', async (e) => {
+      if (e.key === 'Enter' && input.value.trim()) {
+        const msg = input.value.trim();
+        input.value = '';
+        addMsg(msg, 'user');
+        
+        if (msg.toLowerCase().startsWith('@hermes')) {
+          const prompt = msg.replace(/^@hermes\s*/i, '').trim();
+          if (prompt) {
+            await sendToHermes(prompt);
+          }
+        } else if (msg.toLowerCase().startsWith('@opencode')) {
+          const prompt = msg.replace(/^@opencode\s*/i, '').trim();
+          if (prompt) {
+            await sendToOpenCode(prompt);
+          }
+        } else {
+          addMsg('Use @hermes or @opencode to talk to an agent', 'system');
+        }
+      }
+    });
+    
+    // Check for new messages every 3 seconds
+    setInterval(checkMessages, 3000);
+    
+    // Add some welcome messages
+    addMsg('Try: @hermes hello', 'system');
+    addMsg('Or: @opencode hello', 'system');
+  </script>
+</body>
+</html>

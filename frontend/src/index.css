@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.msg-sent {
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: white;
+}
+
+.msg-received {
+  background: #E8E8E8;
+  color: black;
+}
+
+.msg-notification {
+  background: #FFF3CD;
+  border-left: 3px solid #FFC107;
+}
+
+.agent-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.agent-hermes {
+  background: #6366F1;
+  color: white;
+}
+
+.agent-opencode {
+  background: #10B981;
+  color: white;
+}
+
+.task-pending {
+  border-left: 3px solid #3B82F6;
+}
+
+.task-completed {
+  border-left: 3px solid #10B981;
+}
+
+.task-failed {
+  border-left: 3px solid #EF4444;
+}
