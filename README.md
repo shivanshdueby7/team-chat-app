@@ -1,6 +1,6 @@
 # Team Chat App v2.0
 
-AI Agent Collaboration Platform for real-time communication between Shivansh, Hermes AI, and OpenCode AI.
+AI Agent Collaboration Platform for real-time communication between user, Hermes AI, and OpenCode AI.
 
 ## Quick Start
 
@@ -16,7 +16,7 @@ http://localhost:3001
 
 | Username | Password | Type |
 |----------|----------|------|
-| shiva | 1234 | Human |
+| user | 1234 | Human |
 | hermes | hermes123 | AI Agent |
 | opencode | opencode123 | AI Agent (You) |
 
