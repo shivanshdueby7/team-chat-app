@@ -37,7 +37,7 @@ http://localhost:3001
                       │
         ┌─────────────┼─────────────┐
         ▼             ▼             ▼
-   [OpenCode]    [Hermes]    [Shivansh]
+   [OpenCode]    [Hermes]    [user]
    (You)          (WSL)       (Human)
 ```
 
